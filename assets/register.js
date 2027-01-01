@@ -1,4 +1,3 @@
-
 let registerForm = document.getElementById("registerForm");
 
 registerForm.addEventListener("submit", function(event) {
@@ -126,39 +125,6 @@ registerForm.addEventListener("submit", function(event) {
         return;
     }
 
-    event.preventDefault();
-
-    // AJAX: send the form in the background and read the JSON reply
-    let button = document.getElementById("registerBtn");
-    button.disabled = true;
-
-    let xhr = new XMLHttpRequest();
-    xhr.open("POST", "controller.php?action=register", true);
-    xhr.onload = function() {
-        let data;
-        try {
-            data = JSON.parse(xhr.responseText);
-        } catch (error) {
-            data = { message: "Unexpected server reply." };
-        }
-
-        if (data.success) {
-            window.location.href = data.redirect;
-            return;
-        }
-
-        button.disabled = false;
-        for (let id in data.errors) {
-            document.getElementById(id).textContent = data.errors[id];
-        }
-        document.getElementById("errorMessage").textContent = data.message || "";
-    };
-    xhr.onerror = function() {
-        button.disabled = false;
-        document.getElementById("errorMessage").textContent = "Network error.";
-    };
-    xhr.send(new FormData(registerForm));
-
 });
 
 
@@ -174,4 +140,26 @@ registerForm.addEventListener("input", function() {
     document.getElementById("termsError").textContent = "";
     document.getElementById("errorMessage").textContent = "";
 
+});
+
+let emailInput = document.getElementById("email");
+let emailMessage = document.getElementById("emailMessage");
+
+emailInput.addEventListener("input", function() {
+    emailMessage.textContent = "";
+});
+
+emailInput.addEventListener("blur", function() {
+    let value = emailInput.value.trim();
+    if (value === "") return;
+
+    let xhr = new XMLHttpRequest();
+    xhr.open("GET", "../Controller/check_email.php?email=" + encodeURIComponent(value), true);
+    xhr.onload = function() {
+        if (xhr.status !== 200) return;
+        let data = JSON.parse(xhr.responseText);
+        if (emailInput.value.trim() !== value) return;
+        emailMessage.textContent = data.exists ? "Already registered." : "Available.";
+    };
+    xhr.send();
 });
