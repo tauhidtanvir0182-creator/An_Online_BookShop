@@ -9,9 +9,6 @@
 <div class="form-group"><label for="author">Author</label>
 <input type="text" id="author" name="author" value="<?= e($book["author"] ?? "") ?>">
 <p id="authorError" class="error-message"><?= e($errors["author"] ?? "") ?></p></div>
-<div class="form-group"><label for="ISBN">ISBN (optional)</label>
-<input type="text" id="ISBN" name="ISBN" value="<?= e($book["ISBN"] ?? "") ?>">
-<p id="ISBNError" class="error-message"><?= e($errors["ISBN"] ?? "") ?></p></div>
 <div class="form-group"><label for="category">Category</label>
 <select id="category" name="category">
 <option value="">Select a category</option>
