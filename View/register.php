@@ -16,9 +16,9 @@ require_once __DIR__ . "/../auth.php";
 
         <nav class="nav">
             <a href="../index.html">Home</a>
-            <a href="register.php" class="active">Register</a>
-            <a href="login.php">Login</a>
-            <a href="profile.php">My Profile</a>
+            <a href="../View/register.php" class="active">Register</a>
+            <a href="../View/login.php">Login</a>
+            <a href="../View/profile.php">My Profile</a>
         </nav>
     </header>
 
@@ -71,7 +71,7 @@ require_once __DIR__ . "/../auth.php";
                     <p id="addressError" class="error"><?= e($errors["address"] ?? "") ?></p>
 
                     <div class="terms">
-                        <input type="checkbox" id="terms" name="terms">
+                        <input type="checkbox" id="terms" name="terms" <?= isset($_POST["terms"]) ? "checked" : "" ?>>
                         <label for="terms">
                             I agree to the terms and conditions.
                         </label>
@@ -90,7 +90,7 @@ require_once __DIR__ . "/../auth.php";
 
             <p class="bottom-text">
                 Already have an account?
-                <a href="login.php">Login here</a>
+                <a href="../View/login.php">Login here</a>
             </p>
 
         </div>
