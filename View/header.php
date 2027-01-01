@@ -16,9 +16,8 @@ unset($_SESSION["flash"]);
         <header><h1 id="mainheading">BookNest</h1></header>
         <header><p class="tagline">Find your next favourite read.</p></header>
         <nav>
-            <a href="books.php">Book Catalog</a>
-            <a href="bookdetails.php">Book Details</a>
-            <?php if (isAdmin()) { ?><a href="manage.php">Manage Books</a><?php } ?>
+            <a href="../View/books.php">Book Catalog</a>
+                        <?php if (isAdmin()) { ?><a href="../View/manage.php">Manage Books</a><?php } ?>
             <?php if (isset($_SESSION["userId"])) { ?>
                 <span>Hello, <?= e($_SESSION["username"]) ?></span>
                 <form action="../Controller/logout.php" method="post">
@@ -26,8 +25,8 @@ unset($_SESSION["flash"]);
                     <button type="submit">Logout</button>
                 </form>
             <?php } else { ?>
-                <a href="login.php">Login</a>
-                <a href="register.php">Register</a>
+                <a href="../View/login.php">Login</a>
+                <a href="../View/register.php">Register</a>
             <?php } ?>
         </nav>
     </div>
