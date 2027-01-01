@@ -19,7 +19,10 @@ if (!preg_match("/^[A-Za-z0-9_]{3,50}$/", $username)) {
 }
 
 if ($error !== "") {
+    $_SESSION["old"] = [$username, $email];
     redirect("../View/register.php", $error, "error-message");
 }
-createUser($username, $email, password_hash($password, PASSWORD_DEFAULT));
+if (!createUser($username, $email, password_hash($password, PASSWORD_DEFAULT))) {
+    redirect("../View/register.php", "Registration failed.", "error-message");
+}
 redirect("../View/login.php", "Registration successful. Please log in.");
