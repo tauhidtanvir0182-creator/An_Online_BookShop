@@ -26,9 +26,9 @@ session_regenerate_id(true);
 $_SESSION = [];
 $_SESSION["LoggedInId"] = $user["customer_id"];
 if (isset($_POST["remember"])) {
-    setcookie("RememberedEmail", $user["email"], time() + 86400 * 7, "/Akash%20Book%20Nest/", "", false, true);
+    setcookie("RememberedEmail", $user["email"], time() + 86400 * 7, "/", "", false, true);
 } else {
-    setcookie("RememberedEmail", "", time() - 3600, "/Akash%20Book%20Nest/", "", false, true);
+    setcookie("RememberedEmail", "", time() - 3600, "/", "", false, true);
 }
 header("Location: ../View/profile.php");
 exit;
