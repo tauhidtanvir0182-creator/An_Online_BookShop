@@ -19,8 +19,6 @@ body {
 header {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
     background-color: #4B3327;
     color: white;
     padding: 16px 7%;
@@ -29,7 +27,6 @@ header {
 #mainheading {
     margin: 0;
     font-size: 30px;
-    letter-spacing: 1px;
 }
 
 .tagline {
@@ -40,8 +37,6 @@ header {
 
 nav {
     display: flex;
-    align-items: center;
-    flex-wrap: wrap;
     gap: 26px;
     background-color: #FFFCF7;
     padding: 12px 7%;
@@ -213,7 +208,6 @@ body.dark-mode .page-intro p {
 
 body.dark-mode nav {
     background-color: #252B34;
-    border-color: #3C4653;
 }
 
 body.dark-mode nav a {
@@ -226,7 +220,6 @@ body.dark-mode nav a:hover {
 
 body.dark-mode .panel {
     background-color: #242A33;
-    border-color: #3B4653;
 }
 
 body.dark-mode label {
@@ -238,11 +231,6 @@ body.dark-mode select,
 body.dark-mode textarea {
     background-color: #343C48;
     color: #F5F6F8;
-    border-color: #596575;
-}
-
-body.dark-mode input::placeholder {
-    color: #B8C0CA;
 }
 
 body.dark-mode .secondary-button {
@@ -270,7 +258,6 @@ body.dark-mode .success-message {
 body.dark-mode #darkModeBtn {
     background-color: #E8C79E;
     color: #24170F;
-    border-color: #F8E9D5;
 }
 
 body.dark-mode #darkModeBtn:hover {
@@ -285,13 +272,10 @@ body.dark-mode #darkModeBtn:hover {
     }
 
     header, nav {
-        padding-left: 4%;
-        padding-right: 4%;
     }
 
     header {
         flex-direction: column;
-        align-items: flex-start;
     }
 
     nav {
@@ -308,26 +292,34 @@ body.dark-mode #darkModeBtn:hover {
 
 
 .form-grid {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 0 20px;
 }
 
 .form-grid .form-group {
-    flex: 1 1 calc(50% - 20px);
-    min-width: 220px;
+    width: 100%;
 }
 
 .form-actions {
     display: flex;
     gap: 10px;
-    flex-wrap: wrap;
     margin-top: 8px;
 }
 
 @media screen and (max-width: 700px) {
-    .form-grid .form-group {
-        flex-basis: 100%;
+    .form-grid {
+        grid-template-columns: 1fr;
     }
 }
 nav form { margin: 0; }
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+}
