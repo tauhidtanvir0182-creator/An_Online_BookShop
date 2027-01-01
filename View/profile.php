@@ -4,6 +4,9 @@ requireLogin();
 require_once __DIR__ . "/../Model/User.php";
 $user = getUser($_SESSION["LoggedInId"]);
 if (!$user) { die("Account not found."); }
+$message = $_SESSION["ProfileMessage"] ?? "";
+$old = $_SESSION["ProfileOld"] ?? $user;
+unset($_SESSION["ProfileMessage"], $_SESSION["ProfileOld"]);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -79,6 +82,27 @@ if (!$user) { die("Account not found."); }
                 </div>
             </div>
 
+            <div class="profile-card">
+                <h2>Update Profile</h2>
+                <p><?= e($message) ?></p>
+                <form id="profileForm" action="../Controller/profileUpdate.php" method="post" novalidate>
+                    <input type="hidden" name="csrf" value="<?= e(csrfToken()) ?>">
+                    <label for="full_name">Full Name:</label>
+                    <input type="text" id="full_name" name="full_name" value="<?= e($old["full_name"]) ?>">
+                    <p id="full_nameError" class="error"></p>
+                    <label for="email">Email:</label>
+                    <input type="text" id="email" name="email" value="<?= e($old["email"]) ?>">
+                    <p id="emailError" class="error"></p>
+                    <label for="phone">Phone:</label>
+                    <input type="text" id="phone" name="phone" value="<?= e($old["phone"]) ?>">
+                    <p id="phoneError" class="error"></p>
+                    <label for="address">Address:</label>
+                    <input type="text" id="address" name="address" value="<?= e($old["address"]) ?>">
+                    <p id="addressError" class="error"></p>
+                    <button type="submit">Save Changes</button>
+                </form>
+            </div>
+
             <div class="side-content">
 
                 <div class="welcome-card">
@@ -118,6 +142,7 @@ if (!$user) { die("Account not found."); }
     </footer>
 
     <script src="../assets/theme.js"></script>
+    <script src="../assets/profile.js"></script>
 
 </body>
 </html>
