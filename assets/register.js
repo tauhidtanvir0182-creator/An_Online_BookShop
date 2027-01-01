@@ -40,8 +40,7 @@ registerForm.addEventListener("submit", function(event) {
             "Email is required.";
         isValid = false;
     }
-    else if (!email.includes("@") || !email.includes(".") ||
-             email.indexOf("@") > email.lastIndexOf(".")) {
+    else if (!email.includes("@") || !email.includes(".")) {
         document.getElementById("emailError").textContent =
             "Please enter a valid email address.";
         isValid = false;
