@@ -8,6 +8,7 @@ $password = $_POST["password"] ?? "";
 $user = findUser($username);
 
 if (!$user || !is_string($password) || !password_verify($password, $user["password_hash"])) {
+    $_SESSION["oldUsername"] = $username;
     redirect("../View/login.php", "Wrong username or password.", "error-message");
 }
 
