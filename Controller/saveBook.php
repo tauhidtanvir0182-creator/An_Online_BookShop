@@ -10,7 +10,7 @@ if ($id > 0 && !$old) {
     redirect("../View/manage.php", "Book not found.", "error-message");
 }
 $book = [];
-foreach (["title", "author", "ISBN", "category", "description", "price", "stock_quantity"] as $key) {
+foreach (["title", "author", "category", "description", "price", "stock_quantity"] as $key) {
     $book[$key] = textInput($_POST, $key);
 }
 $book["cover_image"] = $old["cover_image"] ?? "";
@@ -23,9 +23,6 @@ if (strlen($book["title"]) < 2 || strlen($book["title"]) > 150) {
 }
 if (strlen($book["author"]) < 2 || strlen($book["author"]) > 100) {
     $errors["author"] = "Author must be 2-100 characters.";
-}
-if ($book["ISBN"] !== "" && !preg_match("/^[0-9X-]{10,17}$/", $book["ISBN"])) {
-    $errors["ISBN"] = "ISBN must be 10-17 digits or hyphens.";
 }
 if (!in_array($book["category"], $categories)) {
     $errors["category"] = "Please select a category.";
