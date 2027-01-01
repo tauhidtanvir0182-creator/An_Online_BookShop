@@ -1,3 +1,4 @@
+
 * {
     box-sizing: border-box;
 }
@@ -38,8 +39,6 @@ body {
 .nav {
     display: flex;
     justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
     gap: 15px;
     margin-top: 15px;
 }
@@ -84,8 +83,6 @@ body {
     position: relative;
     display: flex;
     justify-content: space-around;
-    align-items: center;
-    flex-wrap: wrap;
     gap: 30px;
     padding: 70px 8%;
     background-color: #E8D4BE;
@@ -162,7 +159,6 @@ body {
 .feature-container {
     display: flex;
     justify-content: center;
-    flex-wrap: wrap;
     gap: 25px;
 }
 
@@ -180,7 +176,6 @@ body {
 }
 
 .feature-card:hover {
-    transform: translateY(-5px);
     box-shadow: 0 8px 15px rgba(0,0,0,0.15);
 }
 
@@ -244,9 +239,9 @@ body.dark-mode .login-text a {
 }
 
 body.dark-mode .feature-card {
-    border-color: #51466D;
 }
 
 body.dark-mode footer {
     background-color: #101018;
 }
+
