@@ -48,7 +48,7 @@ body {
     background-color: #A67B5B;
 }
 
-/* Theme button */
+
 
 .theme-button {
     position: fixed;
@@ -67,7 +67,7 @@ body {
     background-color: #A67B5B;
 }
 
-/* Form */
+
 
 .form-wrapper {
     display: flex;
@@ -192,7 +192,7 @@ footer p {
     color: white;
 }
 
-/* Dark mode */
+
 
 body.dark-mode {
     background-color: #191923;
@@ -243,5 +243,3 @@ body.dark-mode .bottom-text a {
 body.dark-mode footer {
     background-color: #101018;
 }
-
-.brand p { margin: 5px; }
