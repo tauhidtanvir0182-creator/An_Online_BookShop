@@ -37,10 +37,12 @@ function getBook($id) {
 
 function titleTaken($title, $id) {
     global $conn;
-    $stmt = $conn->prepare("SELECT book_id FROM books WHERE title = ? AND book_id <> ?");
-    $stmt->bind_param("si", $title, $id);
+    $stmt = $conn->prepare("SELECT book_id FROM books WHERE title = ?");
+    $stmt->bind_param("s", $title);
     $stmt->execute();
-    $taken = $stmt->get_result()->num_rows > 0;
+    $result = $stmt->get_result();
+    $row = $result->fetch_assoc();
+    $taken = $row && $row["book_id"] != $id;
     $stmt->close();
     return $taken;
 }
@@ -48,15 +50,15 @@ function titleTaken($title, $id) {
 function saveBook($id, $b, $userId) {
     global $conn;
     if ($id > 0) {
-        $stmt = $conn->prepare("UPDATE books SET title = ?, author = ?, ISBN = ?, category = ?,
+        $stmt = $conn->prepare("UPDATE books SET title = ?, author = ?, category = ?,
             description = ?, price = ?, stock_quantity = ?, cover_image = ? WHERE book_id = ?");
         $last = $id;
     } else {
-        $stmt = $conn->prepare("INSERT INTO books (title, author, ISBN, category, description,
-            price, stock_quantity, cover_image, added_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
+        $stmt = $conn->prepare("INSERT INTO books (title, author, category, description,
+            price, stock_quantity, cover_image, added_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
         $last = $userId;
     }
-    $stmt->bind_param("sssssiisi", $b["title"], $b["author"], $b["ISBN"], $b["category"],
+    $stmt->bind_param("ssssiisi", $b["title"], $b["author"], $b["category"],
         $b["description"], $b["price"], $b["stock_quantity"], $b["cover_image"], $last);
     $ok = $stmt->execute();
     $stmt->close();
