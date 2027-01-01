@@ -19,8 +19,6 @@ body {
 header {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
     background-color: #4B3327;
     color: white;
     padding: 16px 7%;
@@ -29,7 +27,6 @@ header {
 #mainheading {
     margin: 0;
     font-size: 30px;
-    letter-spacing: 1px;
 }
 
 .tagline {
@@ -40,8 +37,6 @@ header {
 
 nav {
     display: flex;
-    align-items: center;
-    flex-wrap: wrap;
     gap: 26px;
     background-color: #FFFCF7;
     padding: 12px 7%;
@@ -212,7 +207,6 @@ body.dark-mode .page-intro p {
 
 body.dark-mode nav {
     background-color: #252B34;
-    border-color: #3C4653;
 }
 
 body.dark-mode nav a {
@@ -225,7 +219,6 @@ body.dark-mode nav a:hover {
 
 body.dark-mode .panel {
     background-color: #242A33;
-    border-color: #3B4653;
 }
 
 body.dark-mode label {
@@ -237,11 +230,6 @@ body.dark-mode select,
 body.dark-mode textarea {
     background-color: #343C48;
     color: #F5F6F8;
-    border-color: #596575;
-}
-
-body.dark-mode input::placeholder {
-    color: #B8C0CA;
 }
 
 body.dark-mode .secondary-button {
@@ -269,7 +257,6 @@ body.dark-mode .success-message {
 body.dark-mode #darkModeBtn {
     background-color: #E8C79E;
     color: #24170F;
-    border-color: #F8E9D5;
 }
 
 body.dark-mode #darkModeBtn:hover {
@@ -284,13 +271,10 @@ body.dark-mode #darkModeBtn:hover {
     }
 
     header, nav {
-        padding-left: 4%;
-        padding-right: 4%;
     }
 
     header {
         flex-direction: column;
-        align-items: flex-start;
     }
 
     nav {
@@ -314,19 +298,16 @@ body.dark-mode #darkModeBtn:hover {
 .search-layout {
     display: flex;
     gap: 14px;
-    align-items: end;
-    flex-wrap: wrap;
 }
 
 .search-layout .form-group {
     flex: 1;
-    min-width: 200px;
     margin-bottom: 0;
 }
 
 .table-wrap {
     width: 100%;
-    overflow-x: auto;
+    overflow: auto;
 }
 
 #booktable {
@@ -345,7 +326,6 @@ body.dark-mode #darkModeBtn:hover {
 #booktable td {
     padding: 12px;
     border-bottom: 1px solid #E8DDCF;
-    vertical-align: middle;
     color: #3D2B1F;
 }
 
@@ -358,6 +338,7 @@ body.dark-mode #darkModeBtn:hover {
 }
 
 .book-cover {
+    display: block;
     width: 65px;
     height: 88px;
     object-fit: cover;
@@ -392,7 +373,6 @@ body.dark-mode #booktable tbody tr {
 
 body.dark-mode #booktable td {
     color: #F0F2F5;
-    border-color: #46515F;
 }
 
 body.dark-mode #booktable tr:hover {
@@ -410,7 +390,50 @@ body.dark-mode .search-panel {
 
 @media screen and (max-width: 700px) {
     .search-panel {
-        top: 125px;
+        position: static;
+    }
+
+    .search-layout {
+        flex-direction: column;
     }
 }
 nav form { margin: 0; }
+
+.no-cover {
+    padding-top: 24px;
+    text-align: center;
+    background-color: #EDE2D3;
+    color: #5A4030;
+    border: 1px solid #CDBBA7;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+body.dark-mode .no-cover {
+    background-color: #485363;
+    color: #FFFFFF;
+}
+
+#booktable a {
+    color: #3D2B1F;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+#booktable a:hover {
+    color: #9A704F;
+}
+
+body.dark-mode #booktable a {
+    color: #F0F2F5;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+}
