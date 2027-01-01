@@ -17,8 +17,7 @@ loginForm.addEventListener("submit", function(event) {
             "Email is required.";
         isValid = false;
     }
-    else if (!email.includes("@") || !email.includes(".") ||
-             email.indexOf("@") > email.lastIndexOf(".")) {
+    else if (!email.includes("@") || !email.includes(".")) {
         document.getElementById("emailError").textContent =
             "Enter a valid email address.";
         isValid = false;
@@ -30,14 +29,19 @@ loginForm.addEventListener("submit", function(event) {
             "Password is required.";
         isValid = false;
     }
-    else if (password.length < 5) {
+    else if (password.length < 8) {
         document.getElementById("passwordError").textContent =
-            "Password must contain at least 5 characters.";
+            "Password must contain at least 8 characters.";
         isValid = false;
     }
     else if (password === password.toLowerCase()) {
         document.getElementById("passwordError").textContent =
             "Password must contain at least one uppercase letter.";
+        isValid = false;
+    }
+    else if (password === password.toUpperCase()) {
+        document.getElementById("passwordError").textContent =
+            "Password must contain at least one lowercase letter.";
         isValid = false;
     }
 
