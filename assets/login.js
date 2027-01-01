@@ -1,4 +1,3 @@
-
 let loginForm = document.getElementById("loginForm");
 
 loginForm.addEventListener("submit", function(event) {
@@ -12,7 +11,6 @@ loginForm.addEventListener("submit", function(event) {
     document.getElementById("passwordError").textContent = "";
     document.getElementById("loginError").textContent = "";
 
-    
 
     if (email === "") {
         document.getElementById("emailError").textContent =
@@ -26,16 +24,15 @@ loginForm.addEventListener("submit", function(event) {
         isValid = false;
     }
 
-    
 
     if (password === "") {
         document.getElementById("passwordError").textContent =
             "Password is required.";
         isValid = false;
     }
-    else if (password.length < 8) {
+    else if (password.length < 5) {
         document.getElementById("passwordError").textContent =
-            "Password must contain at least 8 characters.";
+            "Password must contain at least 5 characters.";
         isValid = false;
     }
     else if (password === password.toLowerCase()) {
@@ -44,39 +41,13 @@ loginForm.addEventListener("submit", function(event) {
         isValid = false;
     }
 
-   
 
     if (isValid === false) {
         event.preventDefault();
         return;
     }
 
-    event.preventDefault();
-
-    // AJAX: check the login on the server
-    let xhr = new XMLHttpRequest();
-    xhr.open("POST", "controller.php?action=login", true);
-    xhr.onload = function() {
-        let data;
-        try {
-            data = JSON.parse(xhr.responseText);
-        } catch (error) {
-            data = { message: "Unexpected server reply." };
-        }
-
-        if (data.success) {
-            window.location.href = data.redirect;
-        } else {
-            document.getElementById("loginError").textContent = data.message;
-        }
-    };
-    xhr.onerror = function() {
-        document.getElementById("loginError").textContent = "Network error.";
-    };
-    xhr.send(new FormData(loginForm));
-
 });
-
 
 
 loginForm.addEventListener("input", function() {
