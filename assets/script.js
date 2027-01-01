@@ -64,10 +64,15 @@ function showBooks(books) {
         let coverCell = addCell(row, "");
         if (book.cover_image !== "") {
             let image = document.createElement("img");
-            image.src = book.cover_image;
-            image.alt = book.title + " book cover";
-            image.style.width = "60px";
+            image.setAttribute("src", book.cover_image);
+            image.setAttribute("alt", book.title + " book cover");
+            image.className = "book-cover";
             coverCell.appendChild(image);
+        } else {
+            let box = document.createElement("div");
+            box.textContent = "Book Cover";
+            box.className = "book-cover no-cover";
+            coverCell.appendChild(box);
         }
         let link = document.createElement("a");
         link.href = "../View/bookdetails.php?id=" + book.book_id;
@@ -76,25 +81,28 @@ function showBooks(books) {
         addCell(row, book.author);
         addCell(row, book.category);
         addCell(row, book.price + " BDT");
-        let status = addCell(row, book.stock_quantity > 0 ? "Available" : "Out of Stock");
-        status.style.color = book.stock_quantity > 0 ? "green" : "red";
+        let status = document.createElement("span");
+        if (book.stock_quantity > 0) {
+            status.textContent = "Available";
+            status.className = "status available";
+        } else {
+            status.textContent = "Out of Stock";
+            status.className = "status out-of-stock";
+        }
+        addCell(row, "").appendChild(status);
         table.appendChild(row);
     }
 }
 
 // AJAX: runs on every key press and category change
-let latestRequest = 0;
 function liveSearch() {
     let search = document.getElementById("searchBook").value.trim();
     let category = document.getElementById("searchCategory").value;
-    latestRequest = latestRequest + 1;
-    let current = latestRequest;
 
     let xhr = new XMLHttpRequest();
     xhr.open("GET", "../Controller/search.php?search=" + encodeURIComponent(search) +
         "&category=" + encodeURIComponent(category), true);
     xhr.onload = function () {
-        if (current !== latestRequest) { return; }
         if (xhr.status !== 200) { showMessage("Search failed.", "red"); return; }
         let books = JSON.parse(xhr.responseText);
         showBooks(books);
@@ -107,6 +115,11 @@ function liveSearch() {
     xhr.onerror = function () { showMessage("Search failed.", "red"); };
     xhr.send();
     return false;
+}
+
+let searchBox = document.getElementById("searchBook");
+if (searchBox) {
+    searchBox.addEventListener("input", liveSearch);
 }
 
 function showAll() {
