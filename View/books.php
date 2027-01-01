@@ -7,23 +7,22 @@ require __DIR__ . "/header.php";
 ?>
 <section class="panel search-panel">
     <h2>Find a Book</h2>
-    <form id="searchform" novalidate>
+    <form id="searchform" onsubmit="return liveSearch()" novalidate>
         <div class="search-layout">
             <div class="form-group">
                 <label for="searchBook">Book title or author</label>
-                <input type="text" id="searchBook" placeholder="Search by title or author">
+                <input type="text" id="searchBook" oninput="liveSearch()" placeholder="Search by title or author">
             </div>
             <div class="form-group">
                 <label for="searchCategory">Category</label>
-                <select id="searchCategory">
+                <select id="searchCategory" onchange="liveSearch()">
                     <option value="">All Categories</option>
                     <?php foreach ($categories as $category) { ?>
                         <option value="<?= e($category) ?>"><?= e($category) ?></option>
                     <?php } ?>
                 </select>
             </div>
-            <button type="submit">Search Books</button>
-            <button type="button" class="secondary-button" id="showAllButton">Show All</button>
+                        <button type="button" class="secondary-button" id="showAllButton" onclick="showAll()">Show All</button>
         </div>
         <p id="searchMessage" class="message" aria-live="polite"></p>
     </form>
@@ -33,15 +32,15 @@ require __DIR__ . "/header.php";
     <div class="table-wrap">
         <table id="booktable">
             <thead><tr><th>Cover</th><th>Book Title</th><th>Author</th><th>Category</th><th>Price</th><th>Status</th></tr></thead>
-            <tbody>
+            <tbody id="bookRows">
             <?php foreach (getBooks() as $book) { ?>
                 <tr>
-                    <td><?php if ($book["cover"] !== "") { ?><img class="book-cover" src="<?= e($book["cover"]) ?>" alt="<?= e($book["title"]) ?> book cover"><?php } ?></td>
-                    <td><?= e($book["title"]) ?></td>
+                    <td><?php if ($book["cover_image"] !== "") { ?><img class="book-cover" src="<?= e($book["cover_image"]) ?>" alt="<?= e($book["title"]) ?> book cover"><?php } ?></td>
+                    <td><a href="../View/bookdetails.php?id=<?= e($book["book_id"]) ?>"><?= e($book["title"]) ?></a></td>
                     <td><?= e($book["author"]) ?></td>
                     <td><?= e($book["category"]) ?></td>
                     <td><?= e($book["price"]) ?> BDT</td>
-                    <td><span class="status <?= $book["stock"] > 0 ? "available" : "out-of-stock" ?>"><?= $book["stock"] > 0 ? "Available" : "Out of Stock" ?></span></td>
+                    <td><span class="status <?= $book["stock_quantity"] > 0 ? "available" : "out-of-stock" ?>"><?= $book["stock_quantity"] > 0 ? "Available" : "Out of Stock" ?></span></td>
                 </tr>
             <?php } ?>
             </tbody>
