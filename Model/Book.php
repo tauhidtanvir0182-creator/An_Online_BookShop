@@ -11,7 +11,7 @@ function getBooks($search = "", $category = "") {
     }
     $stmt = $conn->prepare(
         "SELECT * FROM books WHERE (title LIKE ? OR author LIKE ?)
-         AND category LIKE ? ORDER BY id"
+         AND category LIKE ? ORDER BY book_id"
     );
     $stmt->bind_param("sss", $pattern, $pattern, $category);
     $stmt->execute();
@@ -26,7 +26,7 @@ function getBooks($search = "", $category = "") {
 
 function getBook($id) {
     global $conn;
-    $stmt = $conn->prepare("SELECT * FROM books WHERE id = ?");
+    $stmt = $conn->prepare("SELECT * FROM books WHERE book_id = ?");
     $stmt->bind_param("i", $id);
     $stmt->execute();
     $result = $stmt->get_result();
@@ -35,33 +35,29 @@ function getBook($id) {
     return $book;
 }
 
-function titleExists($title) {
+function titleTaken($title, $id) {
     global $conn;
-    $stmt = $conn->prepare("SELECT id FROM books WHERE title = ?");
-    $stmt->bind_param("s", $title);
+    $stmt = $conn->prepare("SELECT book_id FROM books WHERE title = ? AND book_id <> ?");
+    $stmt->bind_param("si", $title, $id);
     $stmt->execute();
-    $result = $stmt->get_result();
-    $exists = $result->num_rows > 0;
+    $taken = $stmt->get_result()->num_rows > 0;
     $stmt->close();
-    return $exists;
+    return $taken;
 }
 
-function addBook($title, $author, $category, $price, $stock, $cover, $userId) {
+function saveBook($id, $b, $userId) {
     global $conn;
-    $stmt = $conn->prepare(
-        "INSERT INTO books (title, author, category, price, stock, cover, added_by)
-         VALUES (?, ?, ?, ?, ?, ?, ?)"
-    );
-    $stmt->bind_param("sssiisi", $title, $author, $category, $price, $stock, $cover, $userId);
-    $ok = $stmt->execute();
-    $stmt->close();
-    return $ok;
-}
-
-function updateBook($id, $price, $stock) {
-    global $conn;
-    $stmt = $conn->prepare("UPDATE books SET price = ?, stock = ? WHERE id = ?");
-    $stmt->bind_param("iii", $price, $stock, $id);
+    if ($id > 0) {
+        $stmt = $conn->prepare("UPDATE books SET title = ?, author = ?, ISBN = ?, category = ?,
+            description = ?, price = ?, stock_quantity = ?, cover_image = ? WHERE book_id = ?");
+        $last = $id;
+    } else {
+        $stmt = $conn->prepare("INSERT INTO books (title, author, ISBN, category, description,
+            price, stock_quantity, cover_image, added_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
+        $last = $userId;
+    }
+    $stmt->bind_param("sssssiisi", $b["title"], $b["author"], $b["ISBN"], $b["category"],
+        $b["description"], $b["price"], $b["stock_quantity"], $b["cover_image"], $last);
     $ok = $stmt->execute();
     $stmt->close();
     return $ok;
@@ -69,7 +65,7 @@ function updateBook($id, $price, $stock) {
 
 function deleteBook($id) {
     global $conn;
-    $stmt = $conn->prepare("DELETE FROM books WHERE id = ?");
+    $stmt = $conn->prepare("DELETE FROM books WHERE book_id = ?");
     $stmt->bind_param("i", $id);
     $ok = $stmt->execute();
     $stmt->close();
