@@ -1,4 +1,10 @@
+
 let themeBtn = document.getElementById("themeBtn");
+
+if (localStorage.getItem("theme") === "dark-mode") {
+    document.body.className = "dark-mode";
+    themeBtn.textContent = "Light Mode";
+}
 
 themeBtn.addEventListener("click", function() {
 
@@ -16,6 +22,8 @@ themeBtn.addEventListener("click", function() {
         themeBtn.textContent = "Light Mode";
 
     }
+
+    localStorage.setItem("theme", document.body.className);
 
 });
 
