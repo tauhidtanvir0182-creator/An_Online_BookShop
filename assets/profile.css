@@ -10,7 +10,7 @@ body {
     font-family: Arial, sans-serif;
 }
 
-/* Header */
+
 
 .site-header {
     position: sticky;
@@ -27,7 +27,7 @@ body {
     margin: 5px;
 }
 
-/* Navigation */
+
 
 .nav {
     display: flex;
@@ -50,6 +50,8 @@ body {
     background-color: #A67B5B;
 }
 
+
+
 .theme-button {
     position: fixed;
     top: 15px;
@@ -68,159 +70,80 @@ body {
 }
 
 
-.profile-banner {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 25px;
-    flex-wrap: wrap;
-    padding: 40px 15px;
-    background-color: #E8D4BE;
-    text-align: center;
-}
 
-.profile-avatar {
-    width: 100px;
-    height: 100px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: #FFF8EE;
-    border: 3px solid #A67B5B;
-    border-radius: 50%;
-    font-size: 45px;
-}
-
-.profile-banner h2 {
-    color: #5C4033;
-}
-
-
-
-.dashboard {
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    flex-wrap: wrap;
-    gap: 25px;
-    padding: 40px 15px;
-}
-
-.profile-card {
-    width: 100%;
-    max-width: 520px;
-    padding: 25px;
+.login-container {
+    position: relative;
+    max-width: 430px;
+    margin: 65px auto;
+    padding: 35px;
     background-color: #FFF8EE;
     border: 2px solid #C4A484;
     border-radius: 15px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.12);
-}
-
-.profile-card h2 {
-    color: #795548;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
     text-align: center;
 }
 
-.profile-details {
-    margin-top: 20px;
+.login-icon {
+    font-size: 55px;
 }
 
-.detail {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    padding: 12px;
-    margin-bottom: 12px;
-    background-color: #EFE0CC;
-    border-radius: 8px;
-}
-
-.detail span {
-    font-size: 25px;
-}
-
-.detail h3 {
-    margin: 3px;
+.login-container h2 {
     color: #795548;
 }
 
-.detail p {
-    margin: 5px;
+.login-container form {
+    text-align: left;
+    margin-top: 25px;
 }
 
-.profile-button {
+label {
     display: block;
-    text-align: center;
+    margin: 12px 0 7px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
     padding: 12px;
-    margin-top: 20px;
+    border: 1px solid #A67B5B;
+    border-radius: 7px;
+    background-color: white;
+    color: #4B3621;
+}
+
+input:focus {
+    outline: 2px solid #A67B5B;
+}
+
+.error {
+    color: #B22222;
+    font-size: 13px;
+    min-height: 15px;
+    margin: 5px 0;
+}
+
+#loginBtn {
+    width: 100%;
+    padding: 13px;
+    margin-top: 12px;
     background-color: #795548;
     color: white;
+    border: none;
     border-radius: 8px;
-    text-decoration: none;
+    cursor: pointer;
 }
 
-.profile-button:hover {
+#loginBtn:hover {
     background-color: #A67B5B;
 }
 
-
-
-.side-content {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    width: 100%;
-    max-width: 320px;
+.bottom-text {
+    margin-top: 25px;
 }
 
-.welcome-card,
-.quick-card,
-.logout-card {
-    padding: 22px;
-    background-color: #FFF8EE;
-    border: 1px solid #C4A484;
-    border-radius: 12px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-}
-
-.welcome-card h2,
-.quick-card h2 {
-    color: #795548;
-}
-
-.quick-card a {
-    display: block;
-    padding: 10px;
-    margin-top: 8px;
-    background-color: #EFE0CC;
-    color: #5C4033;
-    border-radius: 6px;
-    text-decoration: none;
-}
-
-.quick-card a:hover {
-    background-color: #C4A484;
-}
-
-.welcome-card a,
-.logout-card a {
+.bottom-text a {
     color: #8B4513;
 }
-
-.logout-card a {
-    display: inline-block;
-    padding: 8px 18px;
-    background-color: #795548;
-    color: white;
-    border-radius: 6px;
-    text-decoration: none;
-}
-
-.logout-card a:hover {
-    background-color: #A67B5B;
-}
-
-/* Footer */
 
 footer {
     background-color: #5C4033;
@@ -233,7 +156,7 @@ footer p {
     color: white;
 }
 
-/* Dark mode */
+
 
 body.dark-mode {
     background-color: #191923;
@@ -241,33 +164,16 @@ body.dark-mode {
 }
 
 body.dark-mode .site-header,
-body.dark-mode .profile-card,
-body.dark-mode .welcome-card,
-body.dark-mode .quick-card,
-body.dark-mode .logout-card {
+body.dark-mode .login-container {
     background-color: #29283A;
     color: #F2EAF5;
 }
 
-body.dark-mode .profile-banner {
-    background-color: #222233;
-}
-
 body.dark-mode h1,
 body.dark-mode h2,
-body.dark-mode h3,
-body.dark-mode p {
+body.dark-mode p,
+body.dark-mode label {
     color: #F2EAF5;
-}
-
-body.dark-mode .profile-avatar {
-    background-color: #51466D;
-}
-
-body.dark-mode .detail,
-body.dark-mode .quick-card a {
-    background-color: #38364B;
-    color: white;
 }
 
 body.dark-mode .nav a {
@@ -278,7 +184,21 @@ body.dark-mode .nav a:hover {
     background-color: #806AA6;
 }
 
-body.dark-mode .welcome-card a {
+body.dark-mode input {
+    background-color: #38364B;
+    color: white;
+    border-color: #806AA6;
+}
+
+body.dark-mode .login-container {
+    border-color: #806AA6;
+}
+
+body.dark-mode .error {
+    color: #FF9999;
+}
+
+body.dark-mode .bottom-text a {
     color: #D5B9FF;
 }
 
@@ -286,19 +206,4 @@ body.dark-mode footer {
     background-color: #101018;
 }
 
-
-/* Added for the PHP version */
-.logout-card button {
-    padding: 10px 18px;
-    background-color: #795548;
-    color: white;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-}
-
-.logout-card button:hover { background-color: #A67B5B; }
-
-.detail div { min-width: 0; overflow-wrap: anywhere; }
-
-.brand p { margin: 5px; }
+input[type="checkbox"] { width: auto; }
