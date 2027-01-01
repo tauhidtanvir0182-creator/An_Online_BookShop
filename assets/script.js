@@ -8,172 +8,109 @@ function changeMode() {
     }
 }
 
-if (document.getElementById("addform")) {
-document.getElementById("addform").addEventListener("submit", function(event) {
-        let isValid = true;
-
+function checkBook() {
+    let isValid = true;
     document.getElementById("titleError").textContent = "";
     document.getElementById("authorError").textContent = "";
     document.getElementById("categoryError").textContent = "";
     document.getElementById("priceError").textContent = "";
-    document.getElementById("stockError").textContent = "";
-
+    document.getElementById("stock_quantityError").textContent = "";
     let title = document.getElementById("title").value.trim();
     let author = document.getElementById("author").value.trim();
-    let category = document.getElementById("category").value;
+    let category = document.getElementById("category").value.trim();
     let price = document.getElementById("price").value.trim();
-    let stock = document.getElementById("stock").value.trim();
-
-    if (title === "") {
-        document.getElementById("titleError").textContent = "Book title is required.";
-        isValid = false;
-    } else if (title.length < 2) {
-        document.getElementById("titleError").textContent = "Book title must contain at least 2 characters.";
+    let stock = document.getElementById("stock_quantity").value.trim();
+    if (title.length < 2) {
+        document.getElementById("titleError").textContent = "Title needs at least 2 characters.";
         isValid = false;
     }
-
-    if (author === "") {
-        document.getElementById("authorError").textContent = "Author name is required.";
-        isValid = false;
-    } else if (author.length < 2) {
-        document.getElementById("authorError").textContent = "Author name must contain at least 2 characters.";
+    if (author.length < 2) {
+        document.getElementById("authorError").textContent = "Author needs at least 2 characters.";
         isValid = false;
     }
-
     if (category === "") {
         document.getElementById("categoryError").textContent = "Please select a category.";
         isValid = false;
     }
-
-    if (price === "") {
-        document.getElementById("priceError").textContent = "Price is required.";
-        isValid = false;
-    } else if (isNaN(Number(price)) || Number(price) <= 0) {
-        document.getElementById("priceError").textContent = "Price must be greater than 0.";
+    if (price === "" || price < 1) {
+        document.getElementById("priceError").textContent = "Price must be above 0.";
         isValid = false;
     }
-
-    if (stock === "") {
-        document.getElementById("stockError").textContent = "Stock quantity is required.";
-        isValid = false;
-    } else if (isNaN(Number(stock)) || Number(stock) < 0 || Number(stock) % 1 !== 0) {
-        document.getElementById("stockError").textContent = "Stock must be a whole number and cannot be negative.";
+    if (stock === "" || stock < 0) {
+        document.getElementById("stock_quantityError").textContent = "Enter a stock of 0 or more.";
         isValid = false;
     }
-
-    if (isValid === false) {
-        event.preventDefault();
-    }
-});
-
-
-document.getElementById("editform").addEventListener("submit", function(event) {
-        let isValid = true;
-
-    document.getElementById("bookError").textContent = "";
-    document.getElementById("quantityError").textContent = "";
-    document.getElementById("editpriceError").textContent = "";
-
-    let book = document.getElementById("book").value;
-    let quantity = document.getElementById("quantity").value.trim();
-    let price = document.getElementById("editprice").value.trim();
-
-    if (book === "") {
-        document.getElementById("bookError").textContent = "Please select a book.";
-        isValid = false;
-    }
-
-    if (quantity === "") {
-        document.getElementById("quantityError").textContent = "Remaining quantity is required.";
-        isValid = false;
-    } else if (isNaN(Number(quantity)) || Number(quantity) < 0 || Number(quantity) % 1 !== 0) {
-        document.getElementById("quantityError").textContent = "Quantity must be a whole number and cannot be negative.";
-        isValid = false;
-    }
-
-    if (price !== "" && (isNaN(Number(price)) || Number(price) <= 0)) {
-        document.getElementById("editpriceError").textContent = "Price must be greater than 0.";
-        isValid = false;
-    }
-
-    if (isValid === false) {
-        event.preventDefault();
-    }
-});
+    return isValid;
 }
 
-function showMessage(text, type) {
+function showMessage(text, color) {
     let message = document.getElementById("searchMessage");
     message.textContent = text;
-    message.className = "message " + type;
+    message.style.color = color;
+}
+
+function addCell(row, text) {
+    let cell = document.createElement("td");
+    cell.textContent = text;
+    row.appendChild(cell);
+    return cell;
 }
 
 function showBooks(books) {
-    let table = document.getElementById("booktable").getElementsByTagName("tbody")[0];
+    let table = document.getElementById("bookRows");
     table.innerHTML = "";
     for (let book of books) {
         let row = document.createElement("tr");
-        let coverCell = document.createElement("td");
-        if (book.cover !== "") {
+        let coverCell = addCell(row, "");
+        if (book.cover_image !== "") {
             let image = document.createElement("img");
-            image.className = "book-cover";
-            image.src = book.cover;
+            image.src = book.cover_image;
             image.alt = book.title + " book cover";
+            image.style.width = "60px";
             coverCell.appendChild(image);
         }
-        row.appendChild(coverCell);
-        let values = [book.title, book.author, book.category, book.price + " BDT"];
-        for (let value of values) {
-            let cell = document.createElement("td");
-            cell.textContent = value;
-            row.appendChild(cell);
-        }
-        let statusCell = document.createElement("td");
-        let status = document.createElement("span");
-        if (Number(book.stock) > 0) {
-            status.className = "status available";
-            status.textContent = "Available";
-        } else {
-            status.className = "status out-of-stock";
-            status.textContent = "Out of Stock";
-        }
-        statusCell.appendChild(status);
-        row.appendChild(statusCell);
+        let link = document.createElement("a");
+        link.href = "../View/bookdetails.php?id=" + book.book_id;
+        link.textContent = book.title;
+        addCell(row, "").appendChild(link);
+        addCell(row, book.author);
+        addCell(row, book.category);
+        addCell(row, book.price + " BDT");
+        let status = addCell(row, book.stock_quantity > 0 ? "Available" : "Out of Stock");
+        status.style.color = book.stock_quantity > 0 ? "green" : "red";
         table.appendChild(row);
     }
 }
 
-function loadBooks(search, category, message) {
+// AJAX: runs on every key press and category change
+let latestRequest = 0;
+function liveSearch() {
+    let search = document.getElementById("searchBook").value.trim();
+    let category = document.getElementById("searchCategory").value;
+    latestRequest = latestRequest + 1;
+    let current = latestRequest;
+
     let xhr = new XMLHttpRequest();
-    xhr.open("GET", "../Controller/search.php?search=" + encodeURIComponent(search) + "&category=" + encodeURIComponent(category));
+    xhr.open("GET", "../Controller/search.php?search=" + encodeURIComponent(search) +
+        "&category=" + encodeURIComponent(category), true);
     xhr.onload = function () {
-        if (xhr.status !== 200) { showMessage("Search failed.", "error-message"); return; }
+        if (current !== latestRequest) { return; }
+        if (xhr.status !== 200) { showMessage("Search failed.", "red"); return; }
         let books = JSON.parse(xhr.responseText);
         showBooks(books);
         if (books.length === 0) {
-            showMessage("No matching book found. Try another search.", "error-message");
+            showMessage("No matching book found.", "red");
         } else {
-            showMessage(message, "success-message");
+            showMessage(books.length + " book(s) found.", "green");
         }
     };
-    xhr.onerror = function () { showMessage("Search failed.", "error-message"); };
+    xhr.onerror = function () { showMessage("Search failed.", "red"); };
     xhr.send();
+    return false;
 }
 
-let searchForm = document.getElementById("searchform");
-if (searchForm) {
-    searchForm.addEventListener("submit", function (event) {
-        event.preventDefault();
-        let search = document.getElementById("searchBook").value.trim();
-        let category = document.getElementById("searchCategory").value;
-        if (search === "" && category === "") {
-            showMessage("Enter a title or author, or select a category.", "error-message");
-            return;
-        }
-        loadBooks(search, category, "Matching book(s) found.");
-    });
-    document.getElementById("showAllButton").addEventListener("click", function () {
-        searchForm.reset();
-        loadBooks("", "", "All books are displayed.");
-    });
+function showAll() {
+    document.getElementById("searchBook").value = "";
+    document.getElementById("searchCategory").value = "";
+    liveSearch();
 }
