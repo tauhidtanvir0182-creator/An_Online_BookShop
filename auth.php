@@ -1,7 +1,7 @@
 <?php
 session_name("BookNestSession");
 session_set_cookie_params([
-    "path" => "/Akash%20Book%20Nest/",
+    "path" => "/",
     "httponly" => true, "samesite" => "Lax"
 ]);
 session_start();
