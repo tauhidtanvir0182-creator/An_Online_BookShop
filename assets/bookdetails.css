@@ -21,7 +21,6 @@ body {
 header {
     display: flex;
     justify-content: space-between;
-    align-items: center;
     background-color: #4B3327;
     color: white;
     padding: 16px 7%;
@@ -30,7 +29,6 @@ header {
 #mainheading {
     margin: 0;
     font-size: 30px;
-    letter-spacing: 1px;
 }
 
 .tagline {
@@ -41,8 +39,6 @@ header {
 
 nav {
     display: flex;
-    align-items: center;
-    flex-wrap: wrap;
     gap: 26px;
     background-color: #FFFCF7;
     padding: 12px 7%;
@@ -83,7 +79,6 @@ main {
 
 .details-grid {
     display: flex;
-    flex-wrap: wrap;
     gap: 22px;
 }
 
@@ -96,17 +91,16 @@ main {
 }
 
 .details-grid .panel {
-    flex: 1 1 calc(50% - 22px);
-    min-width: 280px;
+    width: 100%;
 }
 
 .book-detail {
     display: flex;
     gap: 18px;
-    align-items: flex-start;
 }
 
 .detail-cover {
+    display: block;
     width: 125px;
     height: 175px;
     object-fit: cover;
@@ -199,7 +193,6 @@ body.dark-mode header {
 
 body.dark-mode nav {
     background-color: #252B34;
-    border-color: #3C4653;
 }
 
 body.dark-mode nav a {
@@ -221,7 +214,6 @@ body.dark-mode .page-intro p {
 
 body.dark-mode .panel {
     background-color: #242A33;
-    border-color: #3B4653;
 }
 
 body.dark-mode .book-detail p {
@@ -255,7 +247,6 @@ body.dark-mode footer {
 body.dark-mode #darkModeBtn {
     background-color: #E8C79E;
     color: #24170F;
-    border-color: #F8E9D5;
 }
 
 body.dark-mode #darkModeBtn:hover {
@@ -268,8 +259,6 @@ body.dark-mode #darkModeBtn:hover {
     }
 
     header, nav {
-        padding-left: 4%;
-        padding-right: 4%;
     }
 
     nav {
@@ -283,7 +272,6 @@ body.dark-mode #darkModeBtn:hover {
     }
 
     .details-grid .panel {
-        flex-basis: 100%;
     }
 
     .book-detail {
@@ -292,3 +280,44 @@ body.dark-mode #darkModeBtn:hover {
 }
 
 nav form { margin: 0; }
+
+.no-cover {
+    padding-top: 75px;
+    text-align: center;
+    background-color: #EDE2D3;
+    color: #5A4030;
+    border: 1px solid #CDBBA7;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+body.dark-mode .no-cover {
+    background-color: #485363;
+    color: #FFFFFF;
+}
+
+/* keeps the footer at the bottom on short pages */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+}
+
+nav button {
+    background-color: #806044;
+    color: #FFFCF7;
+    border: none;
+    border-radius: 6px;
+    padding: 11px 18px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+nav button:hover {
+    background-color: #654832;
+}
