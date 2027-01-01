@@ -30,7 +30,6 @@ body {
 .nav {
     display: flex;
     justify-content: center;
-    flex-wrap: wrap;
     gap: 15px;
     margin-top: 15px;
 }
@@ -72,7 +71,6 @@ body {
 .form-wrapper {
     display: flex;
     flex-direction: column;
-    align-items: center;
     padding: 30px 15px;
 }
 
@@ -132,7 +130,6 @@ textarea:focus {
 
 .terms {
     display: flex;
-    align-items: center;
     gap: 8px;
     margin-top: 15px;
 }
@@ -225,11 +222,9 @@ body.dark-mode input,
 body.dark-mode textarea {
     background-color: #38364B;
     color: white;
-    border-color: #806AA6;
 }
 
 body.dark-mode fieldset {
-    border-color: #806AA6;
 }
 
 body.dark-mode .error {
@@ -242,4 +237,8 @@ body.dark-mode .bottom-text a {
 
 body.dark-mode footer {
     background-color: #101018;
+}
+
+#registerForm {
+    margin: 0 auto;
 }
