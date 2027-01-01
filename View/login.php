@@ -3,6 +3,10 @@ require_once __DIR__ . "/../auth.php";
 $loginError = $_SESSION["LoginError"] ?? "";
 $message = $_SESSION["LoginMessage"] ?? "";
 $email = $_SESSION["LoginEmail"] ?? textInput($_COOKIE, "RememberedEmail");
+$remember = $_SESSION["LoginRemember"] ?? isset($_COOKIE["RememberedEmail"]);
+unset($_SESSION["LoginRemember"]);
+$noAccount = isset($_SESSION["NoAccount"]);
+unset($_SESSION["NoAccount"]);
 unset($_SESSION["LoginError"], $_SESSION["LoginMessage"], $_SESSION["LoginEmail"]);
 ?>
 <!DOCTYPE html>
@@ -49,7 +53,7 @@ unset($_SESSION["LoginError"], $_SESSION["LoginMessage"], $_SESSION["LoginEmail"
                        placeholder="Enter your password">
                 <p id="passwordError" class="error"></p>
 
-                <input type="checkbox" id="remember" name="remember">
+                <input type="checkbox" id="remember" name="remember" <?= $remember ? "checked" : "" ?>>
 <label for="remember">Remember my email</label>
 <p><?= e($message) ?></p>
 <p id="loginError" class="error"><?= e($loginError) ?></p>
@@ -71,6 +75,12 @@ unset($_SESSION["LoginError"], $_SESSION["LoginMessage"], $_SESSION["LoginEmail"
     <footer>
         <p>BookNest - Your Trusted Online Bookstore</p>
     </footer>
+
+    <?php if ($noAccount) { ?>
+    <script>
+        alert("No account found. Please create an account first.");
+    </script>
+    <?php } ?>
 
     <script src="../assets/theme.js"></script>
     <script src="../assets/login.js"></script>
