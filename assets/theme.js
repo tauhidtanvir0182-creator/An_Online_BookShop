@@ -1,4 +1,3 @@
-
 let themeBtn = document.getElementById("themeBtn");
 
 themeBtn.addEventListener("click", function() {
@@ -8,7 +7,6 @@ themeBtn.addEventListener("click", function() {
         document.body.className = "";
 
         themeBtn.textContent = "Dark Mode";
-        document.cookie = "theme=light; max-age=2592000; path=/";
 
     }
     else {
@@ -16,8 +14,6 @@ themeBtn.addEventListener("click", function() {
         document.body.className = "dark-mode";
 
         themeBtn.textContent = "Light Mode";
-        // Cookie: PHP reads it so every page opens in the chosen theme
-        document.cookie = "theme=dark; max-age=2592000; path=/";
 
     }
 
