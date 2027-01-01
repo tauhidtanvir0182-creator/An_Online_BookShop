@@ -295,8 +295,6 @@ body.dark-mode .no-cover {
     background-color: #485363;
     color: #FFFFFF;
 }
-
-/* keeps the footer at the bottom on short pages */
 body {
     display: flex;
     flex-direction: column;
