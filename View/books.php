@@ -11,7 +11,7 @@ require __DIR__ . "/header.php";
         <div class="search-layout">
             <div class="form-group">
                 <label for="searchBook">Book title or author</label>
-                <input type="text" id="searchBook" oninput="liveSearch()" placeholder="Search by title or author">
+                <input type="text" id="searchBook" placeholder="Search by title or author">
             </div>
             <div class="form-group">
                 <label for="searchCategory">Category</label>
@@ -35,7 +35,7 @@ require __DIR__ . "/header.php";
             <tbody id="bookRows">
             <?php foreach (getBooks() as $book) { ?>
                 <tr>
-                    <td><?php if ($book["cover_image"] !== "") { ?><img class="book-cover" src="<?= e($book["cover_image"]) ?>" alt="<?= e($book["title"]) ?> book cover"><?php } ?></td>
+                    <td><?php if ($book["cover_image"] !== "") { ?><img class="book-cover" src="<?= e($book["cover_image"]) ?>" alt="<?= e($book["title"]) ?> book cover"><?php } else { ?><div class="book-cover no-cover">Book Cover</div><?php } ?></td>
                     <td><a href="../View/bookdetails.php?id=<?= e($book["book_id"]) ?>"><?= e($book["title"]) ?></a></td>
                     <td><?= e($book["author"]) ?></td>
                     <td><?= e($book["category"]) ?></td>
